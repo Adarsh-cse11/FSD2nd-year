@@ -1,5 +1,5 @@
 
-import { appendFile } from "node:fs";
+// import { fs } from "node:fs";
 import fs from "node:fs/promises";
 const filepath="userdata.txt";
 
@@ -37,8 +37,8 @@ catch(err){
 }}
 
 "function calling"
-createFile("hello world");
-appendFile("hello adarsh");
+// createFile("hello world");
+// appendFile("hello adarsh");
 deleteFile();
 
 
