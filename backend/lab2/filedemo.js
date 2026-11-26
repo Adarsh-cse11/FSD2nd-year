@@ -1,45 +1,48 @@
-
-// import { fs } from "node:fs";
 import fs from "node:fs/promises";
-const filepath="userdata.txt";
+
+const filePath = "userdata.txt";
 
 async function createFile(content) {
-    try{
- await fs.writeFile("userdata.txt", content, "utf-8");
+  try {
+    await fs.writeFile(filePath, content, "utf-8");
     console.log("File created successfully");
- }
-catch(err){
-    console.log("Error in the file ");
-}}
- async function readFile() {
-    try{
-await fs.promises.readFile("userdata.txt", "utf-8");
-    console.log(data);
- }
- catch(err){
-    console.log("Error in the file ");
-}}
+  } catch (err) {
+    console.error("Error creating file:", err.message);
+  }
+}
+
+async function readFile() {
+  try {
+    const data = await fs.readFile(filePath, "utf-8");
+    console.log("File contents:", data);
+  } catch (err) {
+    console.error("Error reading file:", err.message);
+  }
+}
+
 async function appendFile(content) {
-    try{
- await fs.appendFile("userdata.txt", content, "utf-8");
+  try {
+    await fs.appendFile(filePath, content, "utf-8");
     console.log("File appended successfully");
- }
-catch(err){
-    console.log("Error in the file ");
-}}
+  } catch (err) {
+    console.error("Error appending file:", err.message);
+  }
+}
+
 async function deleteFile() {
-    try{
- await fs.unlink("userdata.txt");
+  try {
+    await fs.unlink(filePath);
     console.log("File deleted successfully");
- }
-catch(err){
-    console.log("Error in deleting the file ");
-}}
+  } catch (err) {
+    console.error("Error deleting file:", err.message);
+  }
+}
 
-"function calling"
-// createFile("hello world");
-// appendFile("hello adarsh");
-deleteFile();
+async function demo() {
+  await createFile("Hello world\n");
+  await appendFile("Hello Adarsh\n");
+  await readFile();
+  await deleteFile();
+}
 
-
-    
+demo();
